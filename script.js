@@ -77,7 +77,7 @@ const defaultContent = {
   promoTitle: "Unlock Premium Benefits",
   promoBody: "Mention this ad and receive up to 6 months free management.*",
   promoFinePrint: "For new managements only. Conditions apply.",
-  contactIntro: "Tell us about your property and include any promotion code in the message box.",
+  contactIntro: "Tell us about your property.",
 };
 
 const fallbackTeam = [
@@ -362,7 +362,10 @@ async function getProperties(includeInactive = false) {
 function renderContent(content) {
   document.querySelectorAll("[data-content-field]").forEach((element) => {
     const key = element.dataset.contentField;
-    if (content[key]) element.textContent = content[key];
+    const value = content[key];
+    if (!value) return;
+    if (key === "contactIntro" && /\b(?:promotion|promo)\s+codes?\b/i.test(value)) return;
+    element.textContent = value;
   });
 }
 
